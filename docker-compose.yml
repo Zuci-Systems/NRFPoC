@@ -1,0 +1,45 @@
+services:
+
+  # Defining the container to run for the RabbitMQ server/service
+  rabbitmq:
+    image: myrabbitmq:latest # Your RabbitMQ Docker image name
+# Just trying this one out
+#    volumes:
+#      - ./RabbitMQ_data/:/var/lib/rabbitmq/mnesia  
+    ports:     # The mapping of the ports ( host:container )
+      - "15672:15672"   # This is the mapping for the management web-ui of RabbitMQ  (http://localhost:15672)
+    networks:
+      - rabbitnet
+
+  # Defining the container to run for the application that publishes messages
+  # to an 'Exchange' in the RabbitMQ server
+  publisher:
+    image: publisher_app:latest  
+    environment:
+        - PUBLISHER_EXCHANGENAME=MyFirstExchange
+    networks:
+      - rabbitnet    
+    depends_on:
+        rabbitmq:
+            condition: service_started
+
+  # Defining the container to run for the application that consumes messages
+  # from a new Queue that will be linked to an 'Exchange' in the RabbitMQ server
+  consumer:
+    image: consumer_app:latest 
+    networks:
+      - rabbitnet
+    depends_on:
+        publisher:
+            condition: service_started
+        rabbitmq:
+            condition: service_started
+    environment:
+        - CONSUMER_EXCHANGENAME=MyFirstExchange  # when putting strings in a variable, do not use quotes, these will become part of the value
+        - CONSUMER_QUEUENAME=MyFirstQueue
+        - CONSUMER_RABBITMQ_USERNAME=guest
+        - CONSUMER_RABBITMQ_PASSWORD=guest
+        - CONSUMER_RABBITMQ_HOSTNAME=rabbitmq
+
+networks:
+  rabbitnet:
