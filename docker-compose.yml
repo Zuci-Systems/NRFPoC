@@ -2,7 +2,7 @@ services:
 
   # Defining the container to run for the RabbitMQ server/service
   rabbitmq:
-    image: myrabbitmq:latest # Your RabbitMQ Docker image name
+    image: rabbitmq_nravl:latest # Your RabbitMQ Docker image name
 # Just trying this one out
 #    volumes:
 #      - ./RabbitMQ_data/:/var/lib/rabbitmq/mnesia  
