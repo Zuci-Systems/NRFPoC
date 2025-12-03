@@ -1,4 +1,6 @@
-FROM rabbitmq:4.2-alpine 
+FROM rabbitmq:4.2-alpine
+RUN apk update
+RUN apk upgrade 
 RUN set -eux; \
 	rabbitmq-plugins enable --offline rabbitmq_management; \
 # make sure the metrics collector is re-enabled (disabled in the base image for Prometheus-style metrics by default)
