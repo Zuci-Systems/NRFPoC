@@ -1,3 +1,4 @@
+HEAD
 # ContainerPOC
 
 This project shows a setup for sending and receiving messages with .Net console applications via a RabbitMQ instance.
@@ -36,5 +37,3 @@ Here you can login with the default username/password (guest/guest) that is conf
 ### Via Docker Desktop
 In Docker Desktop, you can view the details of running containers.
 By requesting to see the ' View Details'  you are able to see the logging of the Consumer_app or the Publisher_App.
-
-
